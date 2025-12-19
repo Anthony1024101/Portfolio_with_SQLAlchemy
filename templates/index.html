@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <section class="header">
+        <h1>Anthony K.</h1>
+        <p>Aspiring Python Developer</p>
+        <img src="https://cdn.activestate.com/wp-content/uploads/2021/12/python-coding-mistakes-1024x512.jpg" alt="Python Picture">
+    </section>
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+                I have been working as IT. Looking to further my skillset by Learning Python.
+         </p>
+        <div id="triangle1"></div>
+        <div id="triangle2"></div>
+    </section>
+    <section id="skills">
+        <i class="fas fa-laptop-code"></i>
+        <h2>Skills</h2>
+        <ul>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>Information Technology</li>
+            <li>Data Systems</li>
+            <li>SQL</li>
+        </ul>
+    </section>
+    <section id="projects">
+        <div id="triangle3"></div>
+        <i class="fas fa-file-code"></i>
+        <h2>Projects</h2>
+            {% for project in projects %}
+        <div id="project-list">
+            <div id="project{{ project.id }}" class="a-project">
+                <a href="{{ url_for('projects_detail', id=project.id) }}" class="nav-link">
+                    <h3>{{ project.title }}</h3>
+                </a>
+                <a href="{{ project.url }}" class="github-btn">
+                    <i class='fab fa-github'></i>
+                    View on My GitHub
+                </a>
+                <p>
+                    {{ project.description }}
+                </p>
+                <p>
+                    Skills: {{ project.skills }}
+                </p>
+            </div>
+        {% endfor %}
+    </section>
+    <section id="contact">
+        <i class='fas fa-envelope'></i>
+        <h2>Contact Me</h2>
+        <p>
+            I can be contacted by email:
+        </p>
+            <i class='fas fa-envelope'></i>
+            ak102410@gmail.com
+        </p>
+    </section>
+{% endblock %}
